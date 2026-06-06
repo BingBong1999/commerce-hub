@@ -1,0 +1,22 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+out/
+
+# Logs
+logs/
+*.log
+
+# Spring
+**/application.yml
+
+# Env
+.env
+
+# OS
+.DS_Store
+Thumbs.db
