@@ -1,0 +1,113 @@
+# Docker Compose 버전별로 생략 가능
+
+services:
+
+  # =========================
+  # MySQL
+  # =========================
+  mysql:
+    image: mysql:8.0                    # 사용할 이미지
+    container_name: commercehub-mysql   # 컨테이너 이름
+
+    ports:
+      - "3307:3306"                     # PC 3307 -> 컨테이너 3306
+
+    environment:
+      MYSQL_ROOT_PASSWORD: kimkyungwon123!  # root 비밀번호
+      MYSQL_DATABASE: commerce              # 최초 생성 DB
+
+    command:
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+
+    # MySQL 데이터를 영구 저장
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+
+  # =========================
+  # USER SERVICE
+  # =========================
+  user:
+    build: ./user                    # ./user/Dockerfile 사용
+    container_name: user
+
+    ports:
+      - "8080:8080"                  # PC 8080 -> user 서비스 8080
+
+    depends_on:
+      - mysql                        # mysql 먼저 실행
+
+
+  # =========================
+  # PRODUCT SERVICE
+  # =========================
+  product:
+    build: ./product
+    container_name: product
+
+    ports:
+      - "8081:8081"
+
+    depends_on:
+      - mysql
+
+
+  # =========================
+  # PAYMENT SERVICE
+  # =========================
+  payment:
+    build: ./payment
+    container_name: payment
+
+    ports:
+      - "8082:8082"
+
+    depends_on:
+      - mysql
+
+
+  # =========================
+  # INVENTORY SERVICE
+  # =========================
+  inventory:
+    build: ./inventory
+    container_name: inventory
+
+    ports:
+      - "8083:8083"
+
+    depends_on:
+      - mysql
+
+
+  # =========================
+  # ORDER SERVICE
+  # =========================
+  order:
+    build: ./order
+    container_name: order
+
+    ports:
+      - "8084:8084"
+
+    depends_on:
+      - mysql
+
+
+  # =========================
+  # DELIVERY SERVICE
+  # =========================
+  delivery:
+    build: ./delivery
+    container_name: delivery
+
+    ports:
+      - "8085:8085"
+
+    depends_on:
+      - mysql
+
+# Docker Volume 정의
+volumes:
+  mysql-data:

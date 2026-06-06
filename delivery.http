@@ -1,0 +1,32 @@
+### 배송 생성
+POST http://localhost:8085/deliveries
+Content-Type: application/json
+
+{
+  "orderId": 1,
+  "courier": "CJ",
+  "trackingNo": "1234567890"
+}
+
+###
+
+### 배송 조회
+GET http://localhost:8085/deliveries/1
+
+###
+
+### 배송 추적 이력 생성
+POST http://localhost:8085/deliveries/1/trackings
+Content-Type: application/json
+
+{
+  "status": "IN_TRANSIT",
+  "location": "서울 물류센터",
+  "description": "상품이 이동 중입니다.",
+  "trackedAt": "2026-06-04T23:30:00"
+}
+
+###
+
+### 배송 추적 이력 조회
+GET http://localhost:8085/deliveries/1/trackings

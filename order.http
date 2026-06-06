@@ -1,0 +1,42 @@
+### 주문 생성
+POST http://localhost:8084/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "orderNo": "ORD-20260604-0001",
+  "totalPrice": 35000,
+  "discountPrice": 5000,
+  "finalPrice": 30000,
+  "receiverName": "김경원",
+  "receiverPhone": "01012345678",
+  "zipcode": "06236",
+  "address1": "서울특별시 강남구",
+  "address2": "101동 1001호",
+  "memo": "문 앞에 놓아주세요"
+}
+
+
+### 주문 조회
+GET http://localhost:8084/orders/2
+
+###
+
+### 주문 상품 추가
+POST http://localhost:8084/orders/1/items
+Content-Type: application/json
+
+{
+  "productId": 1,
+  "productOptionId": 1,
+  "productName": "맥북 프로 M4",
+  "optionName": "스페이스 블랙",
+  "unitPrice": 35000,
+  "quantity": 1,
+  "itemPrice": 35000
+}
+
+###
+
+### 주문 상품 조회
+GET http://localhost:8084/orders/1/items
