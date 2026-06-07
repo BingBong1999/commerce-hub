@@ -27,6 +27,35 @@ Content-Type: application/json
   ]
 }
 
+### 주문 생성 ( API 게이트웨이 )
+POST http://localhost:8088/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "totalPrice": 10000,
+  "discountPrice": 0,
+  "finalPrice": 10000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시",
+  "address2": "강남구",
+  "memo": "문앞",
+
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 5000,
+      "quantity": 2,
+      "itemPrice": 10000
+    }
+  ]
+}
+
 
 ### 주문 조회
 GET http://localhost:8084/orders/2
