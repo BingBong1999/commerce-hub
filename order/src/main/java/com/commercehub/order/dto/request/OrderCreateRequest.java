@@ -4,6 +4,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @NoArgsConstructor
@@ -22,4 +23,6 @@ public class OrderCreateRequest {
     private String address1;
     private String address2;
     private String memo;
+
+    private List<OrderItemCreateRequest> items;
 }

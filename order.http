@@ -4,16 +4,27 @@ Content-Type: application/json
 
 {
   "userId": 1,
-  "orderNo": "ORD-20260604-0001",
-  "totalPrice": 35000,
-  "discountPrice": 5000,
-  "finalPrice": 30000,
-  "receiverName": "김경원",
-  "receiverPhone": "01012345678",
-  "zipcode": "06236",
-  "address1": "서울특별시 강남구",
-  "address2": "101동 1001호",
-  "memo": "문 앞에 놓아주세요"
+  "totalPrice": 10000,
+  "discountPrice": 0,
+  "finalPrice": 10000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시",
+  "address2": "강남구",
+  "memo": "문앞",
+
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 5000,
+      "quantity": 2,
+      "itemPrice": 10000
+    }
+  ]
 }
 
 
@@ -40,3 +51,90 @@ Content-Type: application/json
 
 ### 주문 상품 조회
 GET http://localhost:8084/orders/1/items
+
+
+### quantity 48
+POST http://localhost:8084/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "totalPrice": 48000,
+  "discountPrice": 0,
+  "finalPrice": 48000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시 강남구",
+  "address2": "101동 202호",
+  "memo": "문앞 배송",
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "클래식 코튼 티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 1000,
+      "quantity": 48,
+      "itemPrice": 48000
+    }
+  ]
+}
+
+### quantity 49
+POST http://localhost:8084/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "orderNo": "ORD-TEST-49",
+  "totalPrice": 49000,
+  "discountPrice": 0,
+  "finalPrice": 49000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시 강남구",
+  "address2": "101동 202호",
+  "memo": "문앞 배송",
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "클래식 코튼 티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 1000,
+      "quantity": 49,
+      "itemPrice": 49000
+    }
+  ]
+}
+
+### quantity 50
+POST http://localhost:8084/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "orderNo": "ORD-TEST-50",
+  "totalPrice": 50000,
+  "discountPrice": 0,
+  "finalPrice": 50000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시 강남구",
+  "address2": "101동 202호",
+  "memo": "문앞 배송",
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "클래식 코튼 티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 1000,
+      "quantity": 50,
+      "itemPrice": 50000
+    }
+  ]
+}

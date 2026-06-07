@@ -1,7 +1,6 @@
 package com.commercehub.order.controller;
 
 import com.commercehub.order.dto.request.OrderCreateRequest;
-import com.commercehub.order.dto.request.OrderItemCreateRequest;
 import com.commercehub.order.dto.response.OrderItemResponse;
 import com.commercehub.order.dto.response.OrderResponse;
 import com.commercehub.order.service.OrderService;
@@ -18,7 +17,7 @@ public class OrderController {
 
     @PostMapping("/orders")
     public OrderResponse createOrder( @RequestBody OrderCreateRequest request ) {
-        return orderService.createOrder(request);
+        return orderService.processOrder(request);
     }
 
     @GetMapping("/orders/{orderId}")
@@ -26,10 +25,6 @@ public class OrderController {
         return orderService.getOrder(orderId);
     }
 
-    @PostMapping("/orders/{orderId}/items")
-    public OrderItemResponse createOrderItem( @PathVariable Long orderId, @RequestBody OrderItemCreateRequest request ) {
-        return orderService.createOrderItem(orderId, request);
-    }
 
     @GetMapping("/orders/{orderId}/items")
     public List<OrderItemResponse> getOrderItems( @PathVariable Long orderId ) {
