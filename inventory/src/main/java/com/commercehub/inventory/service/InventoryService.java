@@ -4,12 +4,14 @@ import com.commercehub.inventory.domain.Inventory;
 import com.commercehub.inventory.domain.InventoryHistory;
 import com.commercehub.inventory.dto.request.InventoryChangeRequest;
 import com.commercehub.inventory.dto.request.InventoryCreateRequest;
+import com.commercehub.inventory.dto.request.InventoryReserveRequest;
 import com.commercehub.inventory.dto.response.InventoryHistoryResponse;
 import com.commercehub.inventory.dto.response.InventoryResponse;
 import com.commercehub.inventory.repository.InventoryHistoryRepository;
 import com.commercehub.inventory.repository.InventoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.util.List;
@@ -46,6 +48,31 @@ public class InventoryService {
 
         return availableQuantity >= quantity;
 
+    }
+
+    @Transactional
+    public boolean reserve(List<InventoryReserveRequest> request) {
+
+        for ( InventoryReserveRequest requestItem : request ) {
+            Inventory inventory = inventoryRepository
+                    .findByProductIdAndProductOptionId(
+                            requestItem.getProductId(),
+                            requestItem.getProductOptionId()
+                    )
+                    .orElseThrow(() -> new IllegalArgumentException("재고가 부족합니다"));
+
+            int availableQuantity = inventory.getQuantity() - inventory.getReservedQty();
+
+            if (availableQuantity < requestItem.getQuantity()) {
+                return false;
+            }
+
+            inventory.reserve(requestItem.getQuantity());
+
+            inventoryRepository.save(inventory);
+        }
+
+        return true;
     }
 
     public InventoryHistoryResponse createHistory(Long inventoryId, InventoryChangeRequest request) {

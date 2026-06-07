@@ -26,7 +26,7 @@ public class Inventory {
     @Column(nullable = false)
     private Integer quantity;
 
-    @Column(name="reserved_qty", nullable = false, updatable = false)
+    @Column(name="reserved_qty", nullable = false)
     private Integer reservedQty;
 
     @CreationTimestamp
@@ -43,5 +43,9 @@ public class Inventory {
         this.productOptionId = productOptionId;
         this.quantity = quantity;
         this.reservedQty = 0;
+    }
+
+    public void reserve(Integer quantity) {
+        this.reservedQty += quantity;
     }
 }

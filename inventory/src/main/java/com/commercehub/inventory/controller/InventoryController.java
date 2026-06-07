@@ -2,6 +2,7 @@ package com.commercehub.inventory.controller;
 
 import com.commercehub.inventory.dto.request.InventoryChangeRequest;
 import com.commercehub.inventory.dto.request.InventoryCreateRequest;
+import com.commercehub.inventory.dto.request.InventoryReserveRequest;
 import com.commercehub.inventory.dto.response.InventoryHistoryResponse;
 import com.commercehub.inventory.dto.response.InventoryResponse;
 import com.commercehub.inventory.service.InventoryService;
@@ -29,6 +30,11 @@ public class InventoryController {
     @GetMapping("/inventories/check")
     public boolean check(@RequestParam Long productId, @RequestParam Long productOptionId, @RequestParam Integer quantity) {
         return inventoryService.check(productId, productOptionId, quantity);
+    }
+
+    @PostMapping("/inventories/reserve")
+    public boolean reserve( @RequestBody List<InventoryReserveRequest> request ) {
+        return inventoryService.reserve(request);
     }
 
     @PostMapping("/inventories/{inventoryId}/histories")
