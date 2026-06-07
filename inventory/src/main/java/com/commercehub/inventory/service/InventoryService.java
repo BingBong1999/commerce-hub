@@ -54,22 +54,16 @@ public class InventoryService {
     public boolean reserve(List<InventoryReserveRequest> request) {
 
         for ( InventoryReserveRequest requestItem : request ) {
-            Inventory inventory = inventoryRepository
-                    .findByProductIdAndProductOptionId(
-                            requestItem.getProductId(),
-                            requestItem.getProductOptionId()
-                    )
-                    .orElseThrow(() -> new IllegalArgumentException("재고가 부족합니다"));
 
-            int availableQuantity = inventory.getQuantity() - inventory.getReservedQty();
+            int updateCount = inventoryRepository.reserve(
+                    requestItem.getProductId(),
+                    requestItem.getProductOptionId(),
+                    requestItem.getQuantity());
 
-            if (availableQuantity < requestItem.getQuantity()) {
+            if ( updateCount == 0 ) {
                 return false;
             }
 
-            inventory.reserve(requestItem.getQuantity());
-
-            inventoryRepository.save(inventory);
         }
 
         return true;
