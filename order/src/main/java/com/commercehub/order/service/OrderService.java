@@ -15,8 +15,10 @@ import com.commercehub.order.repository.OrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -35,9 +37,9 @@ public class OrderService {
         /* 주문 생성 */
         Order order = Order.builder()
                 .userId(request.getUserId())
-                .orderNo("ORD-" + System.currentTimeMillis())
+                .orderNo("ORD-" + UUID.randomUUID())
                 .totalPrice(request.getTotalPrice())
-                .discountPrice(request.getDiscountPrice())
+                .discountPrice(request.getDiscountPrice() == null ? BigDecimal.ZERO : request.getDiscountPrice())
                 .finalPrice(request.getFinalPrice())
                 .receiverName(request.getReceiverName())
                 .receiverPhone(request.getReceiverPhone())
