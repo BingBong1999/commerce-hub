@@ -60,4 +60,9 @@ public class ProductController {
     ) {
         return productService.getProductOptions(productId);
     }
+
+    @GetMapping("/products/ranking")
+    public List<ProductResponse> getRankingProducts() {
+        return productService.getRankingProducts();
+    }
 }

@@ -80,4 +80,11 @@ public class ProductService {
                 .map(ProductOptionResponse::from)
                 .toList();
     }
+
+    public List<ProductResponse> getRankingProducts() {
+        return productRepository.getRankingProducts()
+                .stream()
+                .map(ProductResponse::from)
+                .toList();
+    }
 }
