@@ -1,0 +1,7 @@
+### 대기 등록
+POST http://localhost:8086/waiting?userId=1
+Content-Type: application/json
+###
+
+### 대기 조회
+GET http://localhost:8086/waiting/status?userId=1
