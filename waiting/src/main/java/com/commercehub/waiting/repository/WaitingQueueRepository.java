@@ -12,7 +12,15 @@ public interface WaitingQueueRepository
 
     Optional<WaitingQueue> findByUserId(Long userId);
 
-    List<WaitingQueue> findTop10ByStatusOrderByCreatedAtAsc(
-            WaitingStatus status
+    long countByStatus(WaitingStatus status);
+
+    long countByStatusAndIdLessThan(
+            WaitingStatus status,
+            Long id
+    );
+
+    List<WaitingQueue> findByStatusOrderByIdAsc(
+            WaitingStatus status,
+            Pageable pageable
     );
 }
