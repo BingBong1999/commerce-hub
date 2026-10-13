@@ -14,20 +14,41 @@ import java.util.List;
 @RequiredArgsConstructor
 public class WaitingQueueScheduler {
 
+    /*
+    *
+    * Scheduler
+    → 일정 주기로 DB 조회
+    → ENTERED 개수 조회
+    → 남은 자리 계산
+    → WAITING 앞번호 조회
+    → ENTERED UPDATE
+    *
+    * */
+
+    private static final int MAX_CAPACITY = 100;
+
     private final WaitingQueueRepository waitingQueueRepository;
 
     @Scheduled(fixedDelay = 5000)
     @Transactional
     public void enterUsers() {
 
-        List<WaitingQueue> waitingUsers =
-                waitingQueueRepository
-                        .findTop10ByStatusOrderByCreatedAtAsc(
-                                WaitingStatus.WAITING
-                        );
+        long enteredCount =
+                repository.countByStatus(WaitingStatus.ENTERED);
 
-        for (WaitingQueue waiting : waitingUsers) {
-            waiting.enter();
+        int available =
+                MAX_CAPACITY - (int) enteredCount;
+
+        if (available <= 0) {
+            return;
         }
+
+        List<WaitingQueue> users =
+                repository.findByStatusOrderByIdAsc(
+                        WaitingStatus.WAITING,
+                        PageRequest.of(0, available)
+                );
+
+        users.forEach(WaitingQueue::enter);
     }
 }

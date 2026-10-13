@@ -6,10 +6,18 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
+package com.commercehub.waiting.domain;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
 @Entity
-@Table(name = "waiting_queue")
 @Getter
 @NoArgsConstructor
+@Table(name = "waiting_queue")
 public class WaitingQueue {
 
     @Id
@@ -23,10 +31,9 @@ public class WaitingQueue {
     @Column(nullable = false)
     private WaitingStatus status;
 
-    @Column(nullable = false)
     private LocalDateTime createdAt;
-
     private LocalDateTime enteredAt;
+    private LocalDateTime completedAt;
 
     public WaitingQueue(Long userId) {
         this.userId = userId;
@@ -37,5 +44,17 @@ public class WaitingQueue {
     public void enter() {
         this.status = WaitingStatus.ENTERED;
         this.enteredAt = LocalDateTime.now();
+    }
+
+    public void complete() {
+        this.status = WaitingStatus.COMPLETED;
+        this.completedAt = LocalDateTime.now();
+    }
+
+    public void requeue() {
+        this.status = WaitingStatus.WAITING;
+        this.createdAt = LocalDateTime.now();
+        this.enteredAt = null;
+        this.completedAt = null;
     }
 }

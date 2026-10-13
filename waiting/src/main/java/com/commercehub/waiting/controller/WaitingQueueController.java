@@ -19,6 +19,11 @@ public class WaitingQueueController {
         return waitingQueueService.register(userId);
     }
 
+    @PostMapping("/enter")
+    public WaitingStatusResponse enter(@RequestParam Long userId) {
+        return waitingQueueService.register(userId);
+    }
+
     @GetMapping("/status")
     public WaitingQueue status(@RequestParam Long userId) {
         return waitingQueueService.findByUserId(userId);
