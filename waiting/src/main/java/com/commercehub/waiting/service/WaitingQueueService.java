@@ -1,6 +1,8 @@
 package com.commercehub.waiting.service;
 
 import com.commercehub.waiting.domain.WaitingQueue;
+import com.commercehub.waiting.domain.WaitingStatus;
+import com.commercehub.waiting.dto.WaitingStatusResponse;
 import com.commercehub.waiting.repository.WaitingQueueRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -9,57 +11,55 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class WaitingQueueService {
 
-    private final WaitingQueueRepository waitingQueueRepository;
+    private final WaitingQueueRepository repository;
 
-    public WaitingQueue register(Long userId) {
+    public WaitingStatusResponse register(Long userId) {
 
-        WaitingQueue queue = repository.findByUserId(userId)
-                .map(existing -> {
-                    if (existing.getStatus() == WaitingStatus.COMPLETED) {
-                        existing.requeue();
-                    }
-                    return existing;
-                })
-                .orElseGet(() ->
-                        repository.save(new WaitingQueue(userId)));
+        WaitingQueue user = repository.findByUserId(userId).orElse(null);
+
+        if ( user != null ) {
+            repository.delete(user);
+            repository.flush();
+        }
+
+        repository.save(new WaitingQueue(userId));
 
         return getStatus(userId);
     }
 
-    public WaitingQueue findByUserId(Long userId) {
-        return waitingQueueRepository.findByUserId(userId)
-                .orElseThrow(() -> new IllegalArgumentException("대기 정보 없음"));
-    }
-
     public WaitingStatusResponse getStatus(Long userId) {
 
-        WaitingQueue queue = repository.findByUserId(userId)
-                .orElseThrow();
+        WaitingQueue queue = repository.findByUserId(userId).orElseThrow(() -> new IllegalArgumentException("대기열에 해당 사용자 정보가 존재하지 않습니다."));
 
         long waitingNumber = 0;
 
         if (queue.getStatus() == WaitingStatus.WAITING) {
-            waitingNumber =
-                    repository.countByStatusAndIdLessThan(
-                            WaitingStatus.WAITING,
-                            queue.getId()
-                    ) + 1;
+            waitingNumber = repository.countByStatusAndIdLessThan(
+                    WaitingStatus.WAITING,
+                    queue.getId()
+            ) + 1;
         }
 
         return new WaitingStatusResponse(
                 queue.getUserId(),
                 queue.getStatus(),
-                waitingNumber
+                waitingNumber,
+                "사용자 정보가 정상적으로 조회되었습니다."
         );
     }
 
-    @Transactional
-    public void complete(Long userId) {
+    public WaitingStatusResponse complete(Long userId) {
 
         WaitingQueue queue = repository.findByUserId(userId)
-                .orElseThrow();
+                .orElseThrow(() -> new IllegalArgumentException("대기열에 해당 사용자 정보가 존재하지 않습니다."));
 
         queue.complete();
+
+        return new WaitingStatusResponse(
+                queue.getUserId(),
+                queue.getStatus(),
+                -1,
+                queue.getUserId() + "님의 대기열 정보가 정상적으로 수정되었습니다."
+        );
     }
-}
 }

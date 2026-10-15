@@ -1,9 +1,7 @@
 package com.commercehub.waiting.controller;
 
-import com.commercehub.waiting.domain.WaitingQueue;
+import com.commercehub.waiting.dto.WaitingStatusResponse;
 import com.commercehub.waiting.service.WaitingQueueService;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,28 +12,21 @@ public class WaitingQueueController {
 
     private final WaitingQueueService waitingQueueService;
 
-    @PostMapping
-    public WaitingQueue register(@RequestParam Long userId) {
+    /* 큐에 사용자를 대기열에 등록한다. */
+    @PostMapping("/register")
+    public WaitingStatusResponse register(@RequestParam Long userId) {
         return waitingQueueService.register(userId);
     }
 
-    @PostMapping("/enter")
-    public WaitingStatusResponse enter(@RequestParam Long userId) {
-        return waitingQueueService.register(userId);
-    }
-
+    /* 사용자의 상태값을 확인한다. */
     @GetMapping("/status")
-    public WaitingQueue status(@RequestParam Long userId) {
-        return waitingQueueService.findByUserId(userId);
+    public WaitingStatusResponse status(@RequestParam Long userId) {
+        return waitingQueueService.getStatus(userId);
     }
 
-    @PostMapping("/admit")
-    public String admit(HttpServletRequest request) {
-
-        HttpSession session = request.getSession(true);
-
-        session.setAttribute("admitted", true);
-
-        return session.getId();
+    /* 사용자의 상태값을 확인한다. */
+    @GetMapping("/complete")
+    public WaitingStatusResponse complete(@RequestParam Long userId) {
+        return waitingQueueService.complete(userId);
     }
 }

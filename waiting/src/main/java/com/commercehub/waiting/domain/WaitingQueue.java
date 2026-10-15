@@ -6,14 +6,6 @@ import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
 
-package com.commercehub.waiting.domain;
-
-import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
-
 @Entity
 @Getter
 @NoArgsConstructor
@@ -41,20 +33,13 @@ public class WaitingQueue {
         this.createdAt = LocalDateTime.now();
     }
 
-    public void enter() {
-        this.status = WaitingStatus.ENTERED;
-        this.enteredAt = LocalDateTime.now();
-    }
-
     public void complete() {
         this.status = WaitingStatus.COMPLETED;
         this.completedAt = LocalDateTime.now();
     }
 
-    public void requeue() {
-        this.status = WaitingStatus.WAITING;
-        this.createdAt = LocalDateTime.now();
-        this.enteredAt = null;
-        this.completedAt = null;
+    public void accepted() {
+        this.status = WaitingStatus.ACCEPTED;
+        this.enteredAt = LocalDateTime.now();
     }
 }

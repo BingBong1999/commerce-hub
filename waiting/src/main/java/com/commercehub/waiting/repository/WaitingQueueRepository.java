@@ -2,6 +2,7 @@ package com.commercehub.waiting.repository;
 
 import com.commercehub.waiting.domain.WaitingQueue;
 import com.commercehub.waiting.domain.WaitingStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
