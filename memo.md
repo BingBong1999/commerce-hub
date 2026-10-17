@@ -1,3 +1,9 @@
+
+# 🤖 commerce-hub ddl
+
+---
+
+```
 -- =============================================
 -- Commerce Hub DB - MSA 도메인 구조
 -- =============================================
@@ -400,3 +406,18 @@ created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 entered_at DATETIME NULL,
 completed_at DATETIME NULL
 );
+```
+
+# 🤖 commerce-hub 포트번호
+
+---
+
+- delivery	8085
+- inventory	8083
+- order		8084
+- payment		8082
+- product		8081
+- user		8080
+- gateway		8088
+- mysql		3306
+- waiting		8086

@@ -29,9 +29,13 @@ public class WaitingQueueService {
 
     public WaitingStatusResponse getStatus(Long userId) {
 
-        WaitingQueue queue = repository.findByUserId(userId).orElseThrow(() -> new IllegalArgumentException("대기열에 해당 사용자 정보가 존재하지 않습니다."));
+        WaitingQueue queue = repository.findByUserId(userId).orElse(null);
 
         long waitingNumber = 0;
+
+        if ( queue == null ) {
+            return null;
+        }
 
         if (queue.getStatus() == WaitingStatus.WAITING) {
             waitingNumber = repository.countByStatusAndIdLessThan(
@@ -54,6 +58,7 @@ public class WaitingQueueService {
                 .orElseThrow(() -> new IllegalArgumentException("대기열에 해당 사용자 정보가 존재하지 않습니다."));
 
         queue.complete();
+        repository.save(queue);
 
         return new WaitingStatusResponse(
                 queue.getUserId(),

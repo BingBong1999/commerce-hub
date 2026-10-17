@@ -1,5 +1,5 @@
 ### 대기 등록
-POST http://localhost:8086/waiting/register?userId=1
+POST http://localhost:8086/waiting/register?userId=3
 Content-Type: application/json
 ###
 
@@ -7,4 +7,4 @@ Content-Type: application/json
 GET http://localhost:8086/waiting/status?userId=3
 
 ### 사용자 작업 완료
-GET http://localhost:8086/waiting/complete?userId=3
+GET http://localhost:8086/waiting/complete?userId=2
