@@ -1,0 +1,16 @@
+server:
+  port: 8087
+
+spring:
+  application:
+    name: auth-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: kimkyungwon123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+jwt:
+  private-key: file:keys/private.pem
+  public-key: file:keys/public.pem
