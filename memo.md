@@ -20,7 +20,7 @@ USE commerce;
 
 CREATE TABLE user
 (
-id         BIGINT       NOT NULL AUTO_INCREMENT,
+id         VARCHAR(20)  NOT NULL,
 email      VARCHAR(255) NOT NULL UNIQUE,
 password   VARCHAR(255) NOT NULL COMMENT '암호화된 비밀번호',
 name       VARCHAR(100) NOT NULL,
@@ -414,10 +414,11 @@ completed_at DATETIME NULL
 
 - delivery	8085
 - inventory	8083
-- order		8084
-- payment		8082
-- product		8081
-- user		8080
-- gateway		8088
-- mysql		3306
-- waiting		8086
+- order 8084
+- payment 8082
+- product 8081
+- user 8080
+- gateway 8088
+- mysql 3306
+- waiting 8086
+- auth 8087
