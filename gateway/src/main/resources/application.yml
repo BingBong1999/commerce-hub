@@ -5,6 +5,12 @@ spring:
   application:
     name: gateway
 
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: classpath:keys/public.pem
+
 ---
 spring:
   config:
@@ -36,6 +42,11 @@ spring:
               predicates:
                 - Path=/orders/**
 
+            - id: auth
+              uri: http://localhost:8087
+              predicates:
+                - Path=/products/**
+
 ---
 spring:
   config:
@@ -66,3 +77,7 @@ spring:
               uri: http://order:8084
               predicates:
                 - Path=/orders/**
+            - id: auth
+              uri: http://auth:8087
+              predicates:
+                - Path=/auth/**

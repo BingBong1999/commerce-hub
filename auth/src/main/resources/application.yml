@@ -5,12 +5,30 @@ spring:
   application:
     name: auth-service
 
+---
+spring:
+  config:
+    activate:
+      on-profile: default
+
   datasource:
     url: jdbc:mysql://localhost:3307/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     username: root
     password: kimkyungwon123!
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  datasource:
+    url: jdbc:mysql://commercehub-mysql:3306/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: root
+    password: kimkyungwon123!
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
 jwt:
-  private-key: file:auth/keys/private.pem
-  public-key: file:auth/keys/public.pem
+  private-key: classpath:keys/private.pem
+  public-key: classpath:keys/public.pem

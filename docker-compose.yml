@@ -6,21 +6,20 @@ services:
   # MySQL
   # =========================
   mysql:
-    image: mysql:8.0                    # 사용할 이미지
-    container_name: commercehub-mysql   # 컨테이너 이름
+    image: mysql:8.0
+    container_name: commercehub-mysql
 
     ports:
       - "3307:3306"                     # PC 3307 -> 컨테이너 3306
 
     environment:
-      MYSQL_ROOT_PASSWORD: kimkyungwon123!  # root 비밀번호
-      MYSQL_DATABASE: commerce              # 최초 생성 DB
+      MYSQL_ROOT_PASSWORD: kimkyungwon123!
+      MYSQL_DATABASE: commerce
 
     command:
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_unicode_ci
 
-    # MySQL 데이터를 영구 저장
     volumes:
       - mysql-data:/var/lib/mysql
 
@@ -36,7 +35,7 @@ services:
       - "8080:8080"                  # PC 8080 -> user 서비스 8080
 
     depends_on:
-      - mysql                        # mysql 먼저 실행
+      - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
@@ -136,12 +135,28 @@ services:
       - order
       - payment
       - delivery
+      - auth
+      - waiting
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
 
   # =========================
-  # API GATEWAY SERVICE
+  # AUTH SERVICE
+  # =========================
+  auth:
+    build: ./auth
+    container_name: auth
+    ports:
+      - "8087:8087"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+
+  # =========================
+  # WAITING SERVICE
   # =========================
   waiting:
     build: ./waiting
@@ -149,15 +164,9 @@ services:
     ports:
       - "8086:8086"
     depends_on:
-      - user
-      - product
-      - inventory
-      - order
-      - payment
-      - delivery
+      - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
-# Docker Volume 정의
 volumes:
   mysql-data:
