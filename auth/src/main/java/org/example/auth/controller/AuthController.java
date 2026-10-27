@@ -33,15 +33,17 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@RequestBody LoginRequest request) {
 
-        // 사용자 ID/PW 인증
+        /*
+        * 사용자 ID/PW 인증 절차
+        *
+        * Spring security 내부 -> loadUserByUserName 호출 -> 사용자 정보 반환 -> passwordEncoder.matches() 호출 -> PW 해시 비교
+        *
+        * */
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.userId(), request.password())
         );
 
-        // 인증된 사용자 ID 추출
         String userId = authentication.getName();
-
-        // JWT 발급 (권한 연동은 다음 단계에서 구현)
         String token = jwtTokenService.createAccessToken(userId, "USER");
 
         return ResponseEntity.ok(Map.of("accessToken", token));

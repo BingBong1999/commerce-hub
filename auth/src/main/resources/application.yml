@@ -12,5 +12,5 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 jwt:
-  private-key: file:keys/private.pem
-  public-key: file:keys/public.pem
+  private-key: file:auth/keys/private.pem
+  public-key: file:auth/keys/public.pem
