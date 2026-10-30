@@ -412,13 +412,17 @@ completed_at DATETIME NULL
 
 ---
 
-- delivery	8085
+- user 8080
+- product 8081
+- payment 8082
 - inventory	8083
 - order 8084
-- payment 8082
-- product 8081
-- user 8080
-- gateway 8088
-- mysql 3306
+- delivery	8085
 - waiting 8086
 - auth 8087
+- gateway 8088
+- mysql 3306
+
+for dir in user product payment inventory order delivery waiting auth gateway; do
+(cd "$dir" && ./gradlew clean build -x test)
+done
