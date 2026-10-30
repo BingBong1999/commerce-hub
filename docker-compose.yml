@@ -2,16 +2,23 @@
 
 services:
 
+  # Docker 컨테이너 통합 로그 조회
+  dozzle:
+    image: amir20/dozzle:latest
+    container_name: dozzle
+    ports:
+      - "127.0.0.1:9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+
   # =========================
   # MySQL
   # =========================
   mysql:
     image: mysql:8.0
     container_name: commercehub-mysql
-
     ports:
       - "3307:3306"                     # PC 3307 -> 컨테이너 3306
-
     environment:
       MYSQL_ROOT_PASSWORD: kimkyungwon123!
       MYSQL_DATABASE: commerce
@@ -30,10 +37,6 @@ services:
   user:
     build: ./user                    # ./user/Dockerfile 사용
     container_name: user
-
-    ports:
-      - "8080:8080"                  # PC 8080 -> user 서비스 8080
-
     depends_on:
       - mysql
     environment:
@@ -46,10 +49,6 @@ services:
   product:
     build: ./product
     container_name: product
-
-    ports:
-      - "8081:8081"
-
     depends_on:
       - mysql
     environment:
@@ -62,10 +61,6 @@ services:
   payment:
     build: ./payment
     container_name: payment
-
-    ports:
-      - "8082:8082"
-
     depends_on:
       - mysql
     environment:
@@ -78,10 +73,6 @@ services:
   inventory:
     build: ./inventory
     container_name: inventory
-
-    ports:
-      - "8083:8083"
-
     depends_on:
       - mysql
     environment:
@@ -94,10 +85,6 @@ services:
   order:
     build: ./order
     container_name: order
-
-    ports:
-      - "8084:8084"
-
     depends_on:
       - mysql
     environment:
@@ -110,15 +97,32 @@ services:
   delivery:
     build: ./delivery
     container_name: delivery
-
-    ports:
-      - "8085:8085"
-
     depends_on:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
+  # =========================
+  # WAITING SERVICE
+  # =========================
+  waiting:
+    build: ./waiting
+    container_name: waiting
+    depends_on:
+      - mysql
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+  # =========================
+  # AUTH SERVICE
+  # =========================
+  auth:
+    build: ./auth
+    container_name: auth
+    depends_on:
+      - mysql
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
 
   # =========================
   # API GATEWAY SERVICE
@@ -137,34 +141,6 @@ services:
       - delivery
       - auth
       - waiting
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-
-
-  # =========================
-  # AUTH SERVICE
-  # =========================
-  auth:
-    build: ./auth
-    container_name: auth
-    ports:
-      - "8087:8087"
-    depends_on:
-      - mysql
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-
-
-  # =========================
-  # WAITING SERVICE
-  # =========================
-  waiting:
-    build: ./waiting
-    container_name: waiting
-    ports:
-      - "8086:8086"
-    depends_on:
-      - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
 
