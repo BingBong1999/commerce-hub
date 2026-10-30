@@ -25,27 +25,42 @@ spring:
             - id: user
               uri: http://localhost:8080
               predicates:
-                - Path=/users/**
+                - Path=/user/**
 
             - id: product
               uri: http://localhost:8081
               predicates:
-                - Path=/products/**
+                - Path=/product/**
+
+            - id: payment
+              uri: http://localhost:8082
+              predicates:
+                - Path=/payment/**
 
             - id: inventory
               uri: http://localhost:8083
               predicates:
-                - Path=/inventories/**
+                - Path=/inventory/**
 
             - id: order
               uri: http://localhost:8084
               predicates:
-                - Path=/orders/**
+                - Path=/order/**
+
+            - id: delivery
+              uri: http://localhost:8085
+              predicates:
+                - Path=/delivery/**
+
+            - id: waiting
+              uri: http://localhost:8086
+              predicates:
+                - Path=/waiting/**
 
             - id: auth
               uri: http://localhost:8087
               predicates:
-                - Path=/products/**
+                - Path=/auth/**
 
 ---
 spring:
@@ -61,22 +76,38 @@ spring:
             - id: user
               uri: http://user:8080
               predicates:
-                - Path=/users/**
+                - Path=/user/**
 
             - id: product
               uri: http://product:8081
               predicates:
-                - Path=/products/**
+                - Path=/product/**
+
+            - id: payment
+              uri: http://payment:8082
+              predicates:
+                - Path=/payment/**
 
             - id: inventory
               uri: http://inventory:8083
               predicates:
-                - Path=/inventories/**
+                - Path=/inventory/**
 
             - id: order
               uri: http://order:8084
               predicates:
-                - Path=/orders/**
+                - Path=/order/**
+
+            - id: delivery
+              uri: http://delivery:8085
+              predicates:
+                - Path=/delivery/**
+
+            - id: waiting
+              uri: http://waiting:8086
+              predicates:
+                - Path=/waiting/**
+
             - id: auth
               uri: http://auth:8087
               predicates:
