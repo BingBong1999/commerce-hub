@@ -351,3 +351,38 @@ Content-Type: application/json
   "userId": "testuser",
   "password": "test1234"
 }
+
+
+######
+######
+
+
+### JWT 인증 테스트 (주문 생성)
+POST http://localhost:8088/orders
+Authorization: Bearer aaa
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "totalPrice": 10000,
+  "discountPrice": 0,
+  "finalPrice": 10000,
+  "receiverName": "김철수",
+  "receiverPhone": "01012341234",
+  "zipcode": "12345",
+  "address1": "서울시",
+  "address2": "강남구",
+  "memo": "문앞",
+
+  "items": [
+    {
+      "productId": 1,
+      "productOptionId": 1,
+      "productName": "티셔츠",
+      "optionName": "화이트",
+      "unitPrice": 5000,
+      "quantity": 2,
+      "itemPrice": 10000
+    }
+  ]
+}
