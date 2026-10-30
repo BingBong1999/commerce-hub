@@ -76,32 +76,32 @@ spring:
             - id: user
               uri: http://user:8080
               predicates:
-                - Path=/user/**
+                - Path=/users/**
 
             - id: product
               uri: http://product:8081
               predicates:
-                - Path=/product/**
+                - Path=/products/**
 
             - id: payment
               uri: http://payment:8082
               predicates:
-                - Path=/payment/**
+                - Path=/payments/**
 
             - id: inventory
               uri: http://inventory:8083
               predicates:
-                - Path=/inventory/**
+                - Path=/inventories/**
 
             - id: order
               uri: http://order:8084
               predicates:
-                - Path=/order/**
+                - Path=/orders/**
 
             - id: delivery
               uri: http://delivery:8085
               predicates:
-                - Path=/delivery/**
+                - Path=/deliveries/**
 
             - id: waiting
               uri: http://waiting:8086
