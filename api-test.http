@@ -1,6 +1,6 @@
 ### 배송 생성
 
-POST http://localhost:8085/deliveries
+POST http://localhost:8088/deliveries
 Content-Type: application/json
 
 {
@@ -10,10 +10,10 @@ Content-Type: application/json
 }
 
 ### 배송 조회
-GET http://localhost:8085/deliveries/1
+GET http://localhost:8088/deliveries/1
 
 ### 배송 추적 이력 생성
-POST http://localhost:8085/deliveries/1/trackings
+POST http://localhost:8088/deliveries/1/trackings
 Content-Type: application/json
 
 {
@@ -24,11 +24,11 @@ Content-Type: application/json
 }
 
 ### 배송 추적 이력 조회
-GET http://localhost:8085/deliveries/1/trackings
+GET http://localhost:8088/deliveries/1/trackings
 
 
 ### 1. 재고 생성
-POST http://localhost:8083/inventories
+POST http://localhost:8088/inventories
 Content-Type: application/json
 
 {
@@ -38,11 +38,11 @@ Content-Type: application/json
 }
 
 ### 2. 재고 조회
-GET http://localhost:8083/inventories/1
+GET http://localhost:8088/inventories/1
 Accept: application/json
 
 ### 3. 재고 이력 생성
-POST http://localhost:8083/inventories/1/histories
+POST http://localhost:8088/inventories/1/histories
 Content-Type: application/json
 
 {
@@ -53,11 +53,11 @@ Content-Type: application/json
 }
 
 ### 4. 재고 이력 조회
-GET http://localhost:8083/inventories/1/histories
+GET http://localhost:8088/inventories/1/histories
 Accept: application/json
 
 ### 주문 생성
-POST http://localhost:8084/orders
+POST http://localhost:8088/orders
 Content-Type: application/json
 
 {
@@ -116,10 +116,10 @@ Content-Type: application/json
 
 
 ### 주문 조회
-GET http://localhost:8084/orders/2
+GET http://localhost:8088/orders/2
 
 ### 주문 상품 추가
-POST http://localhost:8084/orders/1/items
+POST http://localhost:8088/orders/1/items
 Content-Type: application/json
 
 {
@@ -133,11 +133,11 @@ Content-Type: application/json
 }
 
 ### 주문 상품 조회
-GET http://localhost:8084/orders/1/items
+GET http://localhost:8088/orders/1/items
 
 
 ### quantity 48
-POST http://localhost:8084/orders
+POST http://localhost:8088/orders
 Content-Type: application/json
 
 {
@@ -165,7 +165,7 @@ Content-Type: application/json
 }
 
 ### quantity 49
-POST http://localhost:8084/orders
+POST http://localhost:8088/orders
 Content-Type: application/json
 
 {
@@ -194,7 +194,7 @@ Content-Type: application/json
 }
 
 ### quantity 50
-POST http://localhost:8084/orders
+POST http://localhost:8088/orders
 Content-Type: application/json
 
 {
@@ -223,7 +223,7 @@ Content-Type: application/json
 }
 
 ### 1. 결제 생성
-POST http://localhost:8082/payments
+POST http://localhost:8088/payments
 Content-Type: application/json
 
 {
@@ -234,11 +234,11 @@ Content-Type: application/json
 }
 
 ### 2. 결제 조회
-GET http://localhost:8082/payments/1
+GET http://localhost:8088/payments/1
 Accept: application/json
 
 ### 3. 결제 취소
-POST http://localhost:8082/payments/1/cancels
+POST http://localhost:8088/payments/1/cancels
 Content-Type: application/json
 
 {
@@ -247,11 +247,11 @@ Content-Type: application/json
 }
 
 ### 4. 결제 취소 목록 조회
-GET http://localhost:8082/payments/1/cancels
+GET http://localhost:8088/payments/1/cancels
 Accept: application/json
 
 ### 카테고리 생성
-POST http://localhost:8081/categories
+POST http://localhost:8088/categories
 Content-Type: application/json
 
 {
@@ -261,10 +261,10 @@ Content-Type: application/json
 }
 
 ### 카테고리 조회
-GET http://localhost:8081/categories/1
+GET http://localhost:8088/categories/1
 
 ### 상품 생성
-POST http://localhost:8081/products
+POST http://localhost:8088/products
 Content-Type: application/json
 
 {
@@ -275,10 +275,10 @@ Content-Type: application/json
 }
 
 ### 상품 조회
-GET http://localhost:8081/products/1
+GET http://localhost:8088/products/1
 
 ### 상품 옵션 생성
-POST http://localhost:8081/products/1/options
+POST http://localhost:8088/products/1/options
 Content-Type: application/json
 
 {
@@ -288,10 +288,10 @@ Content-Type: application/json
 }
 
 ### 상품 옵션 조회
-GET http://localhost:8081/products/1/options
+GET http://localhost:8088/products/1/options
 
 ### 회원 생성
-POST http://localhost:8080/users
+POST http://localhost:8088/users
 Content-Type: application/json
 
 {
@@ -302,7 +302,7 @@ Content-Type: application/json
 }
 
 ### 회원 조회
-GET http://localhost:8080/users/3
+GET http://localhost:8088/users/3
 Accept: application/json
 
 
@@ -311,7 +311,7 @@ GET http://localhost:8088/users/3
 Accept: application/json
 
 ### 배송지 등록
-POST http://localhost:8080/users/4/addresses
+POST http://localhost:8088/users/4/addresses
 Content-Type: application/json
 
 {
@@ -325,26 +325,26 @@ Content-Type: application/json
 }
 
 ### 배송지 목록 조회
-GET http://localhost:8080/users/4/addresses
+GET http://localhost:8088/users/4/addresses
 Accept: application/json
 
 
 ### 대기 등록
-POST http://localhost:8086/waiting/register?userId=3
+POST http://localhost:8088/waiting/register?userId=3
 Content-Type: application/json
 
 ### 대기 조회
-GET http://localhost:8086/waiting/status?userId=3
+GET http://localhost:8088/waiting/status?userId=3
 
 ### 사용자 작업 완료
-GET http://localhost:8086/waiting/complete?userId=2
+GET http://localhost:8088/waiting/complete?userId=2
 
 
 
 #############################################
 # 로그인 테스트
 #############################################
-POST http://localhost:8087/auth/login
+POST http://localhost:8088/auth/login
 Content-Type: application/json
 
 {
