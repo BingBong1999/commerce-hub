@@ -20,7 +20,7 @@ services:
     ports:
       - "3307:3306"                     # PC 3307 -> 컨테이너 3306
     environment:
-      MYSQL_ROOT_PASSWORD: kimkyungwon123!
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: commerce
 
     command:
