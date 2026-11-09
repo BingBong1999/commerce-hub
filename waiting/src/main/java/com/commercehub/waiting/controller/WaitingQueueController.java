@@ -47,7 +47,7 @@ public class WaitingQueueController {
     @PostMapping("/register")
     public MQResponse register(HttpServletRequest request) {
 
-        HttpSession session = request.getSession(false);
+        HttpSession session = request.getSession(true);
 
         session.setAttribute("waiting", true);
         session.setAttribute("admitted", false);
