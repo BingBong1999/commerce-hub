@@ -11,11 +11,11 @@ public class WaitingQueueProducer {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public void send(String sessionId) {
+    public void send(String userId) {
 
         rabbitTemplate.convertAndSend(
                 RabbitConfig.WAITING_QUEUE,
-                sessionId
+                userId
         );
     }
 }
