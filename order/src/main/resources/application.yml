@@ -17,6 +17,10 @@ logging:
   level:
     org.springframework.web.servlet.DispatcherServlet: DEBUG
 
+jwt:
+  admission-public-key-path: ${ADMISSION_PUBLIC_KEY_PATH}
+  auth-public-key-path: ${AUTH_PUBLIC_KEY_PATH}
+
 ---
 spring:
   config:
