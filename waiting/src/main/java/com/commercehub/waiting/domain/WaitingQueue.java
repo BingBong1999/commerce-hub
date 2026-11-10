@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.domain;
 
 import jakarta.persistence.*;
@@ -43,3 +44,4 @@ public class WaitingQueue {
         this.enteredAt = LocalDateTime.now();
     }
 }
+*/

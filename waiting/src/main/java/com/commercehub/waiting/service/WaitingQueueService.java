@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.service;
 
 import com.commercehub.waiting.domain.WaitingQueue;
@@ -67,4 +68,4 @@ public class WaitingQueueService {
                 queue.getUserId() + "님의 대기열 정보가 정상적으로 수정되었습니다."
         );
     }
-}
+}*/

@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.scheduler;
 
 import com.commercehub.waiting.domain.WaitingQueue;
@@ -48,4 +49,4 @@ public class WaitingQueueScheduler {
 
         users.forEach(WaitingQueue::accepted);
     }
-}
+}*/

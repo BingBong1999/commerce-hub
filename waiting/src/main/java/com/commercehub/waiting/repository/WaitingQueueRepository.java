@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.repository;
 
 import com.commercehub.waiting.domain.WaitingQueue;
@@ -24,4 +25,4 @@ public interface WaitingQueueRepository
             WaitingStatus status,
             Pageable pageable
     );
-}
+}*/

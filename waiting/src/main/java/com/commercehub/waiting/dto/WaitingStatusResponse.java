@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.dto;
 
 import com.commercehub.waiting.domain.WaitingStatus;
@@ -8,4 +9,4 @@ public record WaitingStatusResponse(
         long waitingNumber,
         String message
 ) {
-}
+}*/
