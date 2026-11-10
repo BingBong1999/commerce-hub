@@ -1,4 +1,4 @@
-package com.commercehub.waiting.config;
+package com.commercehub.waiting.config.admission;
 
 import com.nimbusds.jose.jwk.RSAKey;
 import com.nimbusds.jose.jwk.JWKSet;

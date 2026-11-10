@@ -9,7 +9,7 @@ import java.time.Instant;
 
 @Service
 @RequiredArgsConstructor
-public class AdmissionTokenService {
+public class AdmissionJwtService {
 
     private final JwtEncoder jwtEncoder;
 

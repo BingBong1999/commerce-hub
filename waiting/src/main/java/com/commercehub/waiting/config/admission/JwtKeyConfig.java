@@ -1,4 +1,4 @@
-package com.commercehub.waiting.config;
+package com.commercehub.waiting.config.admission;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

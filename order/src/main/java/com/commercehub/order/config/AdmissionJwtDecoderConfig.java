@@ -12,7 +12,7 @@ import java.nio.file.Path;
 import java.security.interfaces.RSAPublicKey;
 
 @Configuration
-public class AdmissionJwtConfig {
+public class AdmissionJwtDecoderConfig {
 
     @Bean("admissionJwtDecoder")
     public JwtDecoder admissionJwtDecoder(@Value("${jwt.admission-public-key-path}") String path) throws Exception {
@@ -22,11 +22,4 @@ public class AdmissionJwtConfig {
         }
     }
 
-    @Bean("authJwtDecoder")
-    public JwtDecoder authJwtDecoder(@Value("${jwt.auth-public-key-path}") String path) throws Exception {
-        try (var is = Files.newInputStream(Path.of(path))) {
-            RSAPublicKey publicKey = RsaKeyConverters.x509().convert(is);
-            return NimbusJwtDecoder.withPublicKey(publicKey).build();
-        }
-    }
 }
