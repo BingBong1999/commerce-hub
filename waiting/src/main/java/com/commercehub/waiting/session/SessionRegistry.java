@@ -1,3 +1,4 @@
+/*
 package com.commercehub.waiting.session;
 
 import jakarta.servlet.http.HttpSession;
@@ -23,4 +24,4 @@ public class SessionRegistry {
     public void remove(String sessionId) {
         sessions.remove(sessionId);
     }
-}
+}*/
