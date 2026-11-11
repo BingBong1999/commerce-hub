@@ -17,5 +17,3 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
-/auth/src/main/resources/keys/private.pem
-/waiting/keys/private.pem
