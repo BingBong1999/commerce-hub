@@ -41,6 +41,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
 
   # =========================
@@ -53,6 +54,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
 
   # =========================
@@ -65,6 +67,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
 
   # =========================
@@ -77,6 +80,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
 
   # =========================
@@ -89,6 +93,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
       - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
@@ -104,6 +109,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
 
   # =========================
   # WAITING SERVICE
@@ -115,6 +121,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
       - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
@@ -129,6 +136,7 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
 
