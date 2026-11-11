@@ -17,6 +17,10 @@ spring:
     password: ${MYSQL_ROOT_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
+jwt:
+  auth-jwt-private-key-path: file:C:/Users/kkw/secrets/auth/private.pem
+  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
+
 ---
 spring:
   config:
@@ -24,11 +28,11 @@ spring:
       on-profile: docker
 
   datasource:
-    url: jdbc:mysql://commercehub-mysql:3306/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    url: jdbc:mysql://commercehub-mysql:3306/commerce?serverTimezone=Asia/Seoul
     username: root
     password: ${MYSQL_ROOT_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 jwt:
-  private-key: classpath:keys/private.pem
-  public-key: classpath:keys/public.pem
+  auth-jwt-private-key-path: file:/app/keys/auth/private.pem
+  auth-jwt-public-key-path: file:/app/keys/auth/public.pem

@@ -15,7 +15,7 @@ import java.security.interfaces.RSAPublicKey;
 public class AdmissionJwtDecoderConfig {
 
     @Bean("admissionJwtDecoder")
-    public JwtDecoder admissionJwtDecoder(@Value("${jwt.admission-public-key-path}") String path) throws Exception {
+    public JwtDecoder admissionJwtDecoder(@Value("${jwt.admission-jwt-public-key-path}") String path) throws Exception {
         try (var is = Files.newInputStream(Path.of(path))) {
             RSAPublicKey publicKey = RsaKeyConverters.x509().convert(is);
             return NimbusJwtDecoder.withPublicKey(publicKey).build();

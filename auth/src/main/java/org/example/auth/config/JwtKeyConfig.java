@@ -26,7 +26,7 @@ public class JwtKeyConfig {
      * @return RSA 개인키
      */
     @Bean
-    public RSAPrivateKey privateKey(@Value("${jwt.private-key}") Resource resource) throws Exception {
+    public RSAPrivateKey privateKey(@Value("${jwt.auth-jwt-private-key-path}") Resource resource) throws Exception {
 
         // PEM 형식의 개인키 파일 읽기
         String pem = resource.getContentAsString(StandardCharsets.UTF_8);
@@ -46,7 +46,7 @@ public class JwtKeyConfig {
      * @return RSA 공개키
      */
     @Bean
-    public RSAPublicKey publicKey(@Value("${jwt.public-key}") Resource resource) throws Exception {
+    public RSAPublicKey publicKey(@Value("${jwt.auth-jwt-public-key-path}") Resource resource) throws Exception {
 
         // PEM 형식의 공개키 파일 읽기
         String pem = resource.getContentAsString(StandardCharsets.UTF_8);

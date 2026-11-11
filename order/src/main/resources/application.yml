@@ -17,10 +17,6 @@ logging:
   level:
     org.springframework.web.servlet.DispatcherServlet: DEBUG
 
-jwt:
-  admission-public-key-path: ${ADMISSION_PUBLIC_KEY_PATH}
-  auth-public-key-path: ${AUTH_PUBLIC_KEY_PATH}
-
 ---
 spring:
   config:
@@ -36,6 +32,10 @@ spring:
 inventory-service:
   url: http://localhost:8083
 
+jwt:
+  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
+  admission-jwt-public-key-path: file:C:/Users/kkw/secrets/admission/public.pem
+
 ---
 spring:
   config:
@@ -50,3 +50,7 @@ spring:
 
 inventory-service:
   url: http://inventory:8083
+
+jwt:
+  auth-jwt-public-key-path: file:/app/keys/auth/public.pem
+  admission-jwt-public-key-path: file:/app/keys/admission/public.pem

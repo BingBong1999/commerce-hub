@@ -5,12 +5,6 @@ spring:
   application:
     name: gateway
 
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          public-key-location: classpath:keys/public.pem
-
 ---
 spring:
   config:
@@ -61,6 +55,11 @@ spring:
               uri: http://localhost:8087
               predicates:
                 - Path=/auth/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: file:C:/Users/kkw/secrets/auth/public.pem
 
 ---
 spring:
@@ -112,3 +111,8 @@ spring:
               uri: http://auth:8087
               predicates:
                 - Path=/auth/**
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          public-key-location: file:/app/keys/auth/public.pem

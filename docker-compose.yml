@@ -89,6 +89,9 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
+      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
 
 
   # =========================
@@ -112,6 +115,9 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
+      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
 
   # =========================
   # AUTH SERVICE
@@ -123,6 +129,8 @@ services:
       - mysql
     environment:
       SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
 
   # =========================
   # API GATEWAY SERVICE
@@ -143,6 +151,8 @@ services:
       - waiting
     environment:
       SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
 
 
   # =========================

@@ -35,9 +35,9 @@ logging:
     org.springframework.web.servlet.DispatcherServlet: DEBUG
 
 jwt:
-  private-key-path: ${JWT_PRIVATE_KEY_PATH}
-  public-key-path: ${JWT_PUBLIC_KEY_PATH}
-  auth-public-key-path: ${AUTH_PUBLIC_KEY_PATH}
+  admission-jwt-private-key-path: file:C:/Users/kkw/secrets/admission/private.pem
+  admission-jwt-public-key-path: file:C:/Users/kkw/secrets/admission/public.pem
+  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
 
 ---
 spring:
@@ -50,3 +50,8 @@ spring:
 
   rabbitmq:
     host: rabbitmq
+
+jwt:
+  auth-jwt-public-key-path: file:/app/keys/auth/public.pem
+  admission-jwt-public-key-path: file:/app/keys/admission/public.pem
+  admission-jwt-private-key-path: file:/app/keys/admission/private.pem

@@ -16,14 +16,14 @@ public class JwtKeyConfig {
 
     /* Bean으로 등록된 privateKey, publicKey는 JwtEncoderConfig에 주입됨 */
     @Bean
-    public RSAPrivateKey privateKey(@Value("${jwt.private-key-path}") String path) throws Exception {
+    public RSAPrivateKey privateKey(@Value("${jwt.admission-jwt-private-key-path}") String path) throws Exception {
         try (InputStream is = Files.newInputStream(Path.of(path))) {
             return RsaKeyConverters.pkcs8().convert(is);
         }
     }
 
     @Bean
-    public RSAPublicKey publicKey(@Value("${jwt.public-key-path}") String path) throws Exception {
+    public RSAPublicKey publicKey(@Value("${jwt.admission-jwt-public-key-path}") String path) throws Exception {
         try (InputStream is = Files.newInputStream(Path.of(path))) {
             return RsaKeyConverters.x509().convert(is);
         }

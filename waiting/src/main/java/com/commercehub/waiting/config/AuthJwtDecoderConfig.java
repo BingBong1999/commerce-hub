@@ -14,9 +14,9 @@ import java.security.interfaces.RSAPublicKey;
 @Configuration
 public class AuthJwtDecoderConfig {
 
-    /* 로그인 JWT 검증 도구 -> Bean으로 등록된 jwtDecoder는 securityFilterCahin에서 서명을 검증되는 데 사용 */
+    /* 로그인 JWT 검증 도구 -> Bean으로 등록된 jwtDecoder는 securityFilterChain에서 서명을 검증되는 데 사용 */
     @Bean
-    public JwtDecoder jwtDecoder(@Value("${jwt.auth-public-key-path}") String path) throws Exception {
+    public JwtDecoder jwtDecoder(@Value("${jwt.auth-jwt-public-key-path}") String path) throws Exception {
         try (var is = Files.newInputStream(Path.of(path))) {
             RSAPublicKey publicKey = RsaKeyConverters.x509().convert(is);
             return NimbusJwtDecoder.withPublicKey(publicKey).build();
