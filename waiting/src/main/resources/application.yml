@@ -6,13 +6,11 @@ spring:
     name: waiting
 
   datasource:
-    url: jdbc:mysql://localhost:3307/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
     username: root
     password: ${MYSQL_ROOT_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   rabbitmq:
-    host: localhost
     port: 5672
     username: guest
     password: guest
@@ -21,6 +19,10 @@ spring:
         prefetch: 1
         concurrency: 1
         max-concurrency: 1
+
+  data:
+    redis:
+      port: 6379
 
   jpa:
     hibernate:
@@ -34,10 +36,26 @@ logging:
   level:
     org.springframework.web.servlet.DispatcherServlet: DEBUG
 
+---
+spring:
+  config:
+    activate:
+      on-profile: default
+
+  datasource:
+    url: jdbc:mysql://localhost:3307/commerce?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+
+  rabbitmq:
+    host: localhost
+
+  data:
+    redis:
+      host: localhost
+
 jwt:
-  admission-jwt-private-key-path: file:C:/Users/kkw/secrets/admission/private.pem
-  admission-jwt-public-key-path: file:C:/Users/kkw/secrets/admission/public.pem
-  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
+  admission-jwt-private-key-path: file:C:/Users/kimkyungwon/secrets/admission/private.pem
+  admission-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/admission/public.pem
+  auth-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/auth/public.pem
 
 ---
 spring:
@@ -51,7 +69,11 @@ spring:
   rabbitmq:
     host: rabbitmq
 
+  data:
+    redis:
+      host: redis
+
 jwt:
-  auth-jwt-public-key-path: file:/app/keys/auth/public.pem
-  admission-jwt-public-key-path: file:/app/keys/admission/public.pem
   admission-jwt-private-key-path: file:/app/keys/admission/private.pem
+  admission-jwt-public-key-path: file:/app/keys/admission/public.pem
+  auth-jwt-public-key-path: file:/app/keys/auth/public.pem
