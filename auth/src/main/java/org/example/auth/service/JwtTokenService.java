@@ -36,6 +36,7 @@ public class JwtTokenService {
                 .issuedAt(now)
                 .expiresAt(now.plus(30, ChronoUnit.MINUTES))
                 .claim("role", role)
+                .claim("type", "AUTH")
                 .build();
 
         JwsHeader header = JwsHeader.with(SignatureAlgorithm.RS256).build();
