@@ -53,9 +53,9 @@ spring:
       host: localhost
 
 jwt:
-  admission-jwt-private-key-path: file:C:/Users/kimkyungwon/secrets/admission/private.pem
-  admission-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/admission/public.pem
-  auth-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/auth/public.pem
+  admission-jwt-private-key-path: file:C:/Users/kkw/secrets/admission/private.pem
+  admission-jwt-public-key-path: file:C:/Users/kkw/secrets/admission/public.pem
+  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
 
 ---
 spring:
