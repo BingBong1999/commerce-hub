@@ -33,8 +33,8 @@ inventory-service:
   url: http://localhost:8083
 
 jwt:
-  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
-  admission-jwt-public-key-path: file:C:/Users/kkw/secrets/admission/public.pem
+  auth-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/auth/public.pem
+  admission-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/admission/public.pem
 
 ---
 spring:

@@ -59,7 +59,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          public-key-location: file:C:/Users/kkw/secrets/auth/public.pem
+          public-key-location: file:C:/Users/kimkyungwon/secrets/auth/public.pem
 
 ---
 spring:

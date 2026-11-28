@@ -18,8 +18,8 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
 
 jwt:
-  auth-jwt-private-key-path: file:C:/Users/kkw/secrets/auth/private.pem
-  auth-jwt-public-key-path: file:C:/Users/kkw/secrets/auth/public.pem
+  auth-jwt-private-key-path: file:C:/Users/kimkyungwon/secrets/auth/private.pem
+  auth-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/auth/public.pem
 
 ---
 spring:

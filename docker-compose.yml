@@ -95,8 +95,8 @@ services:
       SPRING_PROFILES_ACTIVE: docker
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
-      - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
-      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
+      - C:/Users/kimkyungwon/secrets/admission:/app/keys/admission:ro
+      - C:/Users/kimkyungwon/secrets/auth:/app/keys/auth:ro
 
 
   # =========================
@@ -123,8 +123,8 @@ services:
       SPRING_PROFILES_ACTIVE: docker
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
-      - C:/Users/kkw/secrets/admission:/app/keys/admission:ro
-      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
+      - C:/Users/kimkyungwon/secrets/admission:/app/keys/admission:ro
+      - C:/Users/kimkyungwon/secrets/auth:/app/keys/auth:ro
 
   # =========================
   # AUTH SERVICE
@@ -138,7 +138,7 @@ services:
       SPRING_PROFILES_ACTIVE: docker
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
-      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
+      - C:/Users/kimkyungwon/secrets/auth:/app/keys/auth:ro
 
   # =========================
   # API GATEWAY SERVICE
@@ -160,7 +160,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: docker
     volumes:
-      - C:/Users/kkw/secrets/auth:/app/keys/auth:ro
+      - C:/Users/kimkyungwon/secrets/auth:/app/keys/auth:ro
 
 
   # =========================
@@ -189,6 +189,21 @@ services:
     volumes:
       - redis-data:/data
     command: redis-server --appendonly yes
+
+
+    # =========================
+    # WORKER
+    # =========================
+
+  worker:
+    build: ./worker
+    container_name: worker
+    depends_on:
+      - redis
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+    volumes:
+      - C:/Users/kimkyungwon/secrets/admission:/app/keys/admission:ro
 
 volumes:
   mysql-data:
