@@ -1,24 +1,18 @@
 package com.commercehub.waiting.service;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-
+// Worker가 Redis에 저장한 ADMISSION JWT를 조회하는 클래스
 @Component
+@RequiredArgsConstructor
 public class AdmissionJwtRegistry {
 
-    private final Map<String, String> tokens = new ConcurrentHashMap<>();
+    private final StringRedisTemplate redisTemplate;
 
-    public void save(String userId, String token) {
-        tokens.put(userId, token);
-    }
-
+    // 사용자별 JWT 조회
     public String get(String userId) {
-        return tokens.get(userId);
-    }
-
-    public boolean remove(String userId) {
-        return tokens.remove(userId) != null;
+        return redisTemplate.opsForValue().get("waiting:jwt:" + userId);
     }
 }

@@ -1,6 +1,6 @@
 package com.commercehub.waiting.dto;
 
-public record MQResponse(
+public record ResponseDTO(
         boolean admitted,
         String message
 ) {
