@@ -423,6 +423,6 @@ completed_at DATETIME NULL
 - gateway 8088
 - mysql 3306
 
-for dir in user product payment inventory order delivery waiting auth gateway; do
+for dir in auth delivery gateway inventory order payment product user waiting worker; do
 (cd "$dir" && ./gradlew clean build -x test)
 done
