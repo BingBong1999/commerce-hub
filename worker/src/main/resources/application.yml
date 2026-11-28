@@ -2,14 +2,37 @@ spring:
   application:
     name: worker
 
-  data:
-    redis:
-      host: localhost
-      port: 6379
-
   main:
     web-application-type: none
 
+  data:
+    redis:
+      port: 6379
+
+---
+spring:
+  config:
+    activate:
+      on-profile: default
+
+  data:
+    redis:
+      host: localhost
+
 jwt:
-  admission-private-key: file:C:/Users/kkw/secrets/admission/private.pem
-  admission-public-key: file:C:/Users/kkw/secrets/admission/public.pem
+  admission-jwt-private-key-path: file:C:/Users/kimkyungwon/secrets/admission/private.pem
+  admission-jwt-public-key-path: file:C:/Users/kimkyungwon/secrets/admission/public.pem
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+
+  data:
+    redis:
+      host: redis
+
+jwt:
+  admission-jwt-private-key-path: file:/app/keys/admission/private.pem
+  admission-jwt-public-key-path: file:/app/keys/admission/public.pem

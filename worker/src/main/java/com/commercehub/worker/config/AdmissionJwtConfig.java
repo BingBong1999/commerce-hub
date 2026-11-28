@@ -21,8 +21,8 @@ public class AdmissionJwtConfig {
 
     @Bean
     public JwtEncoder jwtEncoder(
-            @Value("${jwt.admission-private-key}") Resource privateKeyResource,
-            @Value("${jwt.admission-public-key}") Resource publicKeyResource
+            @Value("${jwt.admission-jwt-private-key-path}") Resource privateKeyResource,
+            @Value("${jwt.admission-jwt-public-key-path}") Resource publicKeyResource
     ) throws Exception {
 
         RSAPrivateKey privateKey;
