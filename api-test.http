@@ -1,5 +1,8 @@
-### 배송 생성
+#############################################
+# delivery
+#############################################
 
+### 배송 생성
 POST http://localhost:8088/deliveries
 Content-Type: application/json
 
@@ -26,6 +29,11 @@ Content-Type: application/json
 ### 배송 추적 이력 조회
 GET http://localhost:8088/deliveries/1/trackings
 
+
+
+#############################################
+# inventory
+#############################################
 
 ### 1. 재고 생성
 POST http://localhost:8088/inventories
@@ -55,6 +63,12 @@ Content-Type: application/json
 ### 4. 재고 이력 조회
 GET http://localhost:8088/inventories/1/histories
 Accept: application/json
+
+
+
+#############################################
+# order
+#############################################
 
 ### 주문 생성
 POST http://localhost:8088/orders
@@ -222,6 +236,11 @@ Content-Type: application/json
   ]
 }
 
+
+#############################################
+# payment
+#############################################
+
 ### 1. 결제 생성
 POST http://localhost:8088/payments
 Content-Type: application/json
@@ -250,6 +269,12 @@ Content-Type: application/json
 GET http://localhost:8088/payments/1/cancels
 Accept: application/json
 
+
+
+#############################################
+# category
+#############################################
+
 ### 카테고리 생성
 POST http://localhost:8088/categories
 Content-Type: application/json
@@ -263,32 +288,11 @@ Content-Type: application/json
 ### 카테고리 조회
 GET http://localhost:8088/categories/1
 
-### 상품 생성
-POST http://localhost:8088/products
-Content-Type: application/json
 
-{
-  "categoryId": 1,
-  "name": "맥북 프로 M4",
-  "description": "애플 노트북",
-  "basePrice": 3500000
-}
+#############################################
+# user
+#############################################
 
-### 상품 조회
-GET http://localhost:8088/products/1
-
-### 상품 옵션 생성
-POST http://localhost:8088/products/1/options
-Content-Type: application/json
-
-{
-  "optionName": "색상",
-  "optionValue": "스페이스 블랙",
-  "extraPrice": 0
-}
-
-### 상품 옵션 조회
-GET http://localhost:8088/products/1/options
 
 ### 회원 생성
 POST http://localhost:8088/users
@@ -329,21 +333,11 @@ GET http://localhost:8088/users/4/addresses
 Accept: application/json
 
 
-### 대기 등록
-POST http://localhost:8088/waiting/register?userId=3
-Content-Type: application/json
-
-### 대기 조회
-GET http://localhost:8088/waiting/status?userId=3
-
-### 사용자 작업 완료
-GET http://localhost:8088/waiting/complete?userId=2
-
-
-
 #############################################
-# 로그인 테스트
+# auth
 #############################################
+
+
 POST http://localhost:8088/auth/login
 Content-Type: application/json
 
@@ -353,36 +347,24 @@ Content-Type: application/json
 }
 
 
-######
-######
+#############################################
+# 대기열 테스트
+#############################################
 
-
-### JWT 인증 테스트 (주문 생성)
-POST http://localhost:8088/orders
-Authorization: Bearer aaa
+### 로그인
+POST http://localhost:8088/auth/login
 Content-Type: application/json
 
 {
-  "userId": 1,
-  "totalPrice": 10000,
-  "discountPrice": 0,
-  "finalPrice": 10000,
-  "receiverName": "김철수",
-  "receiverPhone": "01012341234",
-  "zipcode": "12345",
-  "address1": "서울시",
-  "address2": "강남구",
-  "memo": "문앞",
-
-  "items": [
-    {
-      "productId": 1,
-      "productOptionId": 1,
-      "productName": "티셔츠",
-      "optionName": "화이트",
-      "unitPrice": 5000,
-      "quantity": 2,
-      "itemPrice": 10000
-    }
-  ]
+  "userId": "testuser",
+  "password": "test1234"
 }
+
+
+### 대기 등록
+POST http://localhost:8088/waiting/register
+Authorization: Bearer eyJraWQiOiJ
+
+### 대기 조회
+GET http://localhost:8088/waiting/status
+Authorization: Bearer eyJraWQiOiJ
