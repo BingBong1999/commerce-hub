@@ -35,7 +35,7 @@ public class AdmissionEventListener {
             redisTemplate.opsForStream().createGroup(STREAM, ReadOffset.from("0"), GROUP);
         } catch (org.springframework.data.redis.RedisSystemException e) {
             // 이미 Consumer Group이 존재하면 그대로 사용
-            if (!String.valueOf(e.getMessage()).contains("BUSYGROUP")) {
+            if (!org.springframework.core.NestedExceptionUtils.getMostSpecificCause(e).getMessage().contains("BUSYGROUP")) {
                 throw e;
             }
         }
@@ -72,6 +72,9 @@ public class AdmissionEventListener {
                 }
 
             } catch (Exception e) {
+
+                e.printStackTrace();
+
                 if (running) {
                     System.err.println("입장 이벤트 처리 실패: " + e.getMessage());
                 }
