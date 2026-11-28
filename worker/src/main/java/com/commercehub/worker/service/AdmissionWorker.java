@@ -16,7 +16,6 @@ public class AdmissionWorker {
 
         while (true) {
 
-            // 1. Worker → Redis: Lua Script 실행 요청
             // Redis가 입장 인원을 확인하고 userId 반환
             String userId = admissionRedisRepository.admit();
 

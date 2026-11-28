@@ -50,8 +50,11 @@ public class AdmissionEventListener {
             try {
                 List<MapRecord<String, Object, Object>> messages =
                         redisTemplate.opsForStream().read(
+                                // 소비자 그룹과 소비자 지정
                                 Consumer.from(GROUP, CONSUMER),
+                                // 최대 1개의 메세지 조회, 메세지가 없으면 최대 5초 대기
                                 StreamReadOptions.empty().count(1).block(Duration.ofSeconds(5)),
+                                // Consumer 그룹에 아직 전달되지 않은 새로운 메세지 조회
                                 StreamOffset.create(STREAM, ReadOffset.lastConsumed())
                         );
 
@@ -61,7 +64,7 @@ public class AdmissionEventListener {
 
                 for (MapRecord<String, Object, Object> message : messages) {
 
-                    // 등록 / 완료 이벤트 모두 빈자리 입장 처리로 연결
+                    // 등록 / 완료 이벤트
                     admissionWorker.processAvailable();
 
                     // 입장 처리 성공 후 이벤트 ACK
@@ -76,7 +79,6 @@ public class AdmissionEventListener {
         }
     }
 
-    // Worker 종료 시 수신 스레드 종료
     @PreDestroy
     public void stop() {
         running = false;
