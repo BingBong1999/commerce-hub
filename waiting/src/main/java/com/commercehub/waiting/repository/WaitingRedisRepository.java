@@ -64,14 +64,14 @@ public class WaitingRedisRepository {
                     return 0
                 end
 
-                -- 2. 전역 입장 인원 감소
-                redis.call('DECR', 'waiting:admitted:count')
+                -- 2. 입장 인원 ZSET에서 제거
+                redis.call('ZREM', 'waiting:admitted', ARGV[1])
 
                 -- 3. JWT 삭제
                 redis.call('DEL', KEYS[2])
 
-                -- 4. 완료 상태로 변경 (1시간 유지)
-                redis.call('SET', KEYS[1], 'COMPLETED', 'EX', 3600)
+                -- 4. 상태 값 삭제
+                redis.call('DEL', KEYS[1])
 
                 -- 5. 기존 대기번호 삭제
                 redis.call('DEL', KEYS[3])
@@ -88,7 +88,8 @@ public class WaitingRedisRepository {
                         "waiting:state:" + userId,
                         "waiting:jwt:" + userId,
                         "waiting:score:" + userId
-                )
+                ),
+                userId
         );
 
         return Long.valueOf(1).equals(result);

@@ -21,7 +21,7 @@ public class AdmissionRedisRepository {
 
         String script = """
                 -- 1. 현재 입장 인원 조회 (최대 100명)
-                local count = tonumber(redis.call('GET', 'waiting:admitted:count') or '0')
+                local count = redis.call('ZCARD', 'waiting:admitted')
 
                 -- 2. 입장 인원이 100명이면 종료
                 if count >= 100 then
@@ -48,7 +48,9 @@ public class AdmissionRedisRepository {
                 redis.call('ZREM', 'waiting:queue', userId)
 
                 -- 6. 전역 입장 인원 증가
-                redis.call('INCR', 'waiting:admitted:count')
+                local now = redis.call('TIME')
+                local expiresAt = tonumber(now[1]) + 600
+                redis.call('ZADD', 'waiting:admitted', expiresAt, userId)
 
                 -- 7. JWT 발급 중 상태로 변경
                 redis.call('SET', stateKey, 'ISSUING')
@@ -74,8 +76,13 @@ public class AdmissionRedisRepository {
 
                 -- 2. 발급된 JWT 저장 (TTL 600초)
                 redis.call('SET', KEYS[2], ARGV[1], 'EX', 600)
+                
+                -- 3. 만료 시각을 ZSET에 저장
+                local now = redis.call('TIME')
+                local expiresAt = tonumber(now[1]) + 600
+                redis.call('ZADD', 'waiting:admitted', expiresAt, ARGV[2])
 
-                -- 3. 사용자 상태를 입장 완료로 변경
+                -- 4. 사용자 상태를 입장 완료로 변경
                 redis.call('SET', KEYS[1], 'ADMITTED')
 
                 return 1
@@ -84,7 +91,8 @@ public class AdmissionRedisRepository {
         Long result = redisTemplate.execute(
                 new DefaultRedisScript<>(script, Long.class),
                 List.of("waiting:state:" + userId, "waiting:jwt:" + userId),
-                token
+                token,
+                userId
         );
 
         return Long.valueOf(1).equals(result);

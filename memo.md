@@ -426,3 +426,5 @@ completed_at DATETIME NULL
 for dir in auth delivery gateway inventory order payment product user waiting worker; do
 (cd "$dir" && ./gradlew clean build -x test)
 done
+
+docker exec commercehub-redis redis-cli FLUSHALL
