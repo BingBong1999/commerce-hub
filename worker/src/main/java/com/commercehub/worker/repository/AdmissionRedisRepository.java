@@ -21,7 +21,7 @@ public class AdmissionRedisRepository {
 
         String script = """
                 -- 1. 현재 입장 인원 조회 (최대 100명)
-                local count = tonumber(redis.call('GET', KEYS[2]) or '0')
+                local count = tonumber(redis.call('GET', 'waiting:admitted:count') or '0')
 
                 -- 2. 입장 인원이 100명이면 종료
                 if count >= 100 then
@@ -29,7 +29,7 @@ public class AdmissionRedisRepository {
                 end
 
                 -- 3. Sorted Set에서 대기번호가 가장 빠른 사용자 조회
-                local users = redis.call('ZRANGE', KEYS[1], 0, 0)
+                local users = redis.call('ZRANGE', 'waiting:queue', 0, 0)
 
                 if #users == 0 then
                     return nil
@@ -45,10 +45,10 @@ public class AdmissionRedisRepository {
                 end
 
                 -- 5. 대기열에서 사용자 제거
-                redis.call('ZREM', KEYS[1], userId)
+                redis.call('ZREM', 'waiting:queue', userId)
 
                 -- 6. 전역 입장 인원 증가
-                redis.call('INCR', KEYS[2])
+                redis.call('INCR', 'waiting:admitted:count')
 
                 -- 7. JWT 발급 중 상태로 변경
                 redis.call('SET', stateKey, 'ISSUING')
@@ -59,7 +59,7 @@ public class AdmissionRedisRepository {
 
         return redisTemplate.execute(
                 new DefaultRedisScript<>(script, String.class),
-                List.of(WAITING_QUEUE, ADMITTED_COUNT)
+                List.of()
         );
     }
 
