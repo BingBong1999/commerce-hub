@@ -1,6 +1,7 @@
 package com.commercehub.worker.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -10,12 +11,22 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class AdmissionRecoveryScheduler {
 
     private final StringRedisTemplate redisTemplate;
 
     @Scheduled(fixedDelay = 5000)
     public void recover() {
+
+        if ( redisTemplate.opsForValue().get("waiting:state:testuser") != null ) {
+
+            log.info("입장권 장애 복구 전 Redis 상태");
+
+            log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
+            log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
+            log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
+        }
 
         String script = """
                 
@@ -71,5 +82,16 @@ public class AdmissionRecoveryScheduler {
                 new DefaultRedisScript<>(script, Long.class),
                 List.of()
         );
+
+        if ( redisTemplate.opsForValue().get("waiting:state:testuser") != null ) {
+
+            log.info("--------------------------------------------------");
+            log.info("입장권 장애 복구 후 Redis 상태");
+
+            log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
+            log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
+            log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
+        }
+
     }
 }

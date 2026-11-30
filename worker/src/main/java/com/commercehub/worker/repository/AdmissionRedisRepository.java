@@ -13,9 +13,6 @@ public class AdmissionRedisRepository {
 
     private final StringRedisTemplate redisTemplate;
 
-    private static final String WAITING_QUEUE = "waiting:queue";
-    private static final String ADMITTED_COUNT = "waiting:admitted:count";
-
     // 빈자리가 있으면 대기번호가 가장 빠른 사용자 1명을 입장 처리
     public String admit() {
 
