@@ -20,15 +20,15 @@ public class AdmissionRedisRepository {
     public String admit() {
 
         String script = """
-                -- 1. 현재 입장 인원 조회 (최대 100명)
+                -- 1. 현재 입장 완료 인원 조회
                 local count = redis.call('ZCARD', 'waiting:admitted')
 
-                -- 2. 입장 인원이 100명이면 종료
+                -- 2. 입장 완료 인원이 100명 이상이면 종료
                 if count >= 100 then
                     return nil
                 end
 
-                -- 3. Sorted Set에서 대기번호가 가장 빠른 사용자 조회
+                -- 3. 대기열에서 대기순위가 가장 높은 사용자 조회
                 local users = redis.call('ZRANGE', 'waiting:queue', 0, 0)
 
                 if #users == 0 then
@@ -47,15 +47,19 @@ public class AdmissionRedisRepository {
                 -- 5. 대기열에서 사용자 제거
                 redis.call('ZREM', 'waiting:queue', userId)
 
-                -- 6. 전역 입장 인원 증가
+                -- 6. 입장 완료 인원에 사용자 추가 ( JWT 발급 전에, Redis에 사용자를 등록해 Worker 간 입장 인원 정보를 공유하기 위함. )
                 local now = redis.call('TIME')
                 local expiresAt = tonumber(now[1]) + 600
                 redis.call('ZADD', 'waiting:admitted', expiresAt, userId)
 
-                -- 7. JWT 발급 중 상태로 변경
+                -- 7. 사용자 상태를 ISSUING으로 변경
                 redis.call('SET', stateKey, 'ISSUING')
+                
+                -- 8. 장애복구를 위한, 발급 시간 기록
+                local now = redis.call('TIME')
+                redis.call('ZADD', 'waiting:issuing', tonumber(now[1]), userId)
 
-                -- 8. 입장 대상자 ID를 Worker에 반환
+                -- 9. 입장 대상자 ID 반환
                 return userId
                 """;
 
@@ -84,6 +88,12 @@ public class AdmissionRedisRepository {
 
                 -- 4. 사용자 상태를 입장 완료로 변경
                 redis.call('SET', KEYS[1], 'ADMITTED')
+                
+                -- 5. JWT 발급이 완료됐으므로 ISSUING 목록에서 제거
+                redis.call('ZREM', 'waiting:issuing', ARGV[2])
+                
+                -- 6. JWT 발급 성공 시 재시도 기록 삭제
+                redis.call('DEL', 'waiting:retry:' .. ARGV[2])
 
                 return 1
                 """;
