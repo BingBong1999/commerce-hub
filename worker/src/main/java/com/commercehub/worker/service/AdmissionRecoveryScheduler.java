@@ -26,6 +26,7 @@ public class AdmissionRecoveryScheduler {
             log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
             log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
             log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
+            log.info("jwt 발급시간 : {}", redisTemplate.opsForZSet().score("waiting:issuing", "testuser"));
         }
 
         String script = """
@@ -91,6 +92,7 @@ public class AdmissionRecoveryScheduler {
             log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
             log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
             log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
+            log.info("jwt 발급시간 : {}", redisTemplate.opsForZSet().score("waiting:issuing", "testuser"));
         }
 
     }

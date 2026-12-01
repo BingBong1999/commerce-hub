@@ -52,7 +52,7 @@ public class AdmissionRedisRepository {
                 -- 7. 사용자 상태를 ISSUING으로 변경
                 redis.call('SET', stateKey, 'ISSUING')
                 
-                -- 8. 장애복구를 위한, 발급 시간 기록
+                -- 8. 장애복구를 위한, '발급'으로 상태가 변한 시간 기록
                 local now = redis.call('TIME')
                 redis.call('ZADD', 'waiting:issuing', tonumber(now[1]), userId)
 
