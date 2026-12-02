@@ -9,6 +9,7 @@ import com.commercehub.user.dto.response.UserResponse;
 import com.commercehub.user.repository.UserAddressRepository;
 import com.commercehub.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +20,7 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final UserAddressRepository userAddressRepository;
+    private final PasswordEncoder passwordEncoder;
 
     public UserResponse createUser(UserCreateRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -26,8 +28,9 @@ public class UserService {
         }
 
         User user = User.builder()
+                .id(request.getId())
                 .email(request.getEmail())
-                .password(request.getPassword())
+                .password(passwordEncoder.encode(request.getPassword()))
                 .name(request.getName())
                 .phone(request.getPhone())
                 .build();
