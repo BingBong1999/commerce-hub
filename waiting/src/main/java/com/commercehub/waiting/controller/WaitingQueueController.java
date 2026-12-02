@@ -5,6 +5,7 @@ import com.commercehub.waiting.dto.ResponseDTO;
 import com.commercehub.waiting.repository.WaitingRedisRepository;
 import com.commercehub.waiting.service.AdmissionJwtRegistry;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.log4j.Log4j2;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +16,7 @@ import java.util.Map;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/waiting")
+@Log4j2
 public class WaitingQueueController {
 
     private final WaitingRedisRepository waitingRedisRepository;
@@ -37,15 +39,22 @@ public class WaitingQueueController {
     public Map<String, Object> status(@AuthenticationPrincipal Jwt jwt) {
         String userId = jwt.getSubject();
         String token = admissionJwtRegistry.get(userId);
+        log.info("{}의 token={}", userId, token);
 
         boolean admitted = token != null;
         Long waitingRank = admitted ? null : waitingRedisRepository.getWaitingRank(userId);
+        log.info("{}의 token={}", userId, token);
 
         Map<String, Object> response = new HashMap<>();
         response.put("admitted", admitted);
         response.put("message", admitted ? "입장 가능합니다." : "대기 중입니다.");
         response.put("admissionToken", admitted ? token : "");
-        response.put("waitingRank", waitingRank);
+
+        if ( waitingRank == null && admitted) {
+            response.put("waitingRank", "곧 입장합니다. 잠시 대기해주세요.");
+        } else if (waitingRank != null) {
+            response.put("waitingRank", "대기번호: " + waitingRank + "번");
+        }
 
         return response;
     }
