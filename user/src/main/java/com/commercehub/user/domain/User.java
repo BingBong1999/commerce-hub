@@ -13,8 +13,7 @@ import java.time.LocalDateTime;
 public class User {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private String id;
 
     @Column(nullable = false, unique = true)
     private String email;
@@ -41,11 +40,13 @@ public class User {
 
     @Builder
     public User(
+            String id,
             String email,
             String password,
             String name,
             String phone
     ) {
+        this.id = id;
         this.email = email;
         this.password = password;
         this.name = name;
