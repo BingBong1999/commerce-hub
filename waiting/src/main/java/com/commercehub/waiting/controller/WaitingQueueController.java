@@ -9,6 +9,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
@@ -38,12 +39,15 @@ public class WaitingQueueController {
         String token = admissionJwtRegistry.get(userId);
 
         boolean admitted = token != null;
+        Long waitingRank = admitted ? null : waitingRedisRepository.getWaitingRank(userId);
 
-        return Map.of(
-                "admitted", admitted,
-                "message", admitted ? "입장 가능합니다." : "대기 중입니다.",
-                "admissionToken", admitted ? token : ""
-        );
+        Map<String, Object> response = new HashMap<>();
+        response.put("admitted", admitted);
+        response.put("message", admitted ? "입장 가능합니다." : "대기 중입니다.");
+        response.put("admissionToken", admitted ? token : "");
+        response.put("waitingRank", waitingRank);
+
+        return response;
     }
 
     @PostMapping("/complete")

@@ -105,4 +105,10 @@ public class WaitingRedisRepository {
     public int getAvailableCapacity() {
         return Math.max(0, 100 - getAdmittedCount());
     }
+
+    // 사용자의 실시간 대기 순번 조회
+    public Long getWaitingRank(String userId) {
+        Long rank = redisTemplate.opsForZSet().rank("waiting:queue", userId);
+        return rank == null ? null : rank + 1;
+    }
 }
