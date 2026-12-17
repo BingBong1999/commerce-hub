@@ -1,3 +1,7 @@
+SET NAMES utf8mb4;
+USE commerce;
+
+
 -- =============================================
 -- 샘플 데이터
 -- =============================================
@@ -173,13 +177,3 @@ VALUES (1, 'IN_TRANSIT', '서울 강남', '상품이 배송 중입니다', '2025
        (1, 'DELIVERED', '서울 강남', '배송이 완료되었습니다', '2025-06-03 12:30:00'),
        (2, 'IN_TRANSIT', '경기 성남', '상품이 배송 중입니다', '2025-06-02 14:00:00'),
        (2, 'OUT_FOR_DELIVERY', '경기 성남', '배송 기사님이 배달 중입니다', '2025-06-03 08:30:00');
-
-
-CREATE TABLE waiting_queue (
-                               id BIGINT AUTO_INCREMENT PRIMARY KEY,
-                               user_id BIGINT NOT NULL,
-                               status VARCHAR(20) NOT NULL,
-                               created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-                               entered_at DATETIME NULL,
-                               completed_at DATETIME NULL
-);
