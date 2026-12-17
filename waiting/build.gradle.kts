@@ -6,7 +6,7 @@ plugins {
 
 group = "com.commercehub"
 version = "0.0.1-SNAPSHOT"
-description = "wating"
+description = "waiting"
 
 java {
     toolchain {

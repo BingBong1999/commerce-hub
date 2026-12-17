@@ -6,7 +6,7 @@ plugins {
 
 group = "com.commerce-hub"
 version = "0.0.1-SNAPSHOT"
-description = "user"
+description = "payment"
 
 java {
     toolchain {
