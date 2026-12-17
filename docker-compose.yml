@@ -119,10 +119,9 @@ services:
     build: ./waiting
     container_name: waiting
     depends_on:
-      - mysql
+      - redis
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     volumes:
       - C:/Users/kimkyungwon/secrets/admission:/app/keys/admission:ro
       - C:/Users/kimkyungwon/secrets/auth:/app/keys/auth:ro
@@ -167,17 +166,17 @@ services:
   # =========================
   # RABBITMQ SERVICE
   # =========================
-  rabbitmq:
-    image: rabbitmq:4-management
-    container_name: rabbitmq
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    environment:
-      RABBITMQ_DEFAULT_USER: guest
-      RABBITMQ_DEFAULT_PASS: guest
-    volumes:
-      - rabbitmq-data:/var/lib/rabbitmq
+#  rabbitmq:
+#    image: rabbitmq:4-management
+#    container_name: rabbitmq
+#    ports:
+#      - "5672:5672"
+#      - "15672:15672"
+#    environment:
+#      RABBITMQ_DEFAULT_USER: guest
+#      RABBITMQ_DEFAULT_PASS: guest
+#    volumes:
+#      - rabbitmq-data:/var/lib/rabbitmq
 
   # =========================
   # REDIS
@@ -208,5 +207,5 @@ services:
 
 volumes:
   mysql-data:
-  rabbitmq-data:
+#  rabbitmq-data:
   redis-data:
