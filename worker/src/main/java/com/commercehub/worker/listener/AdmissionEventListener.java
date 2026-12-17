@@ -4,6 +4,7 @@ import com.commercehub.worker.service.AdmissionWorker;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.connection.stream.*;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
@@ -15,6 +16,7 @@ import java.util.concurrent.Executors;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class AdmissionEventListener {
 
     private final StringRedisTemplate redisTemplate;
@@ -76,7 +78,7 @@ public class AdmissionEventListener {
                 e.printStackTrace();
 
                 if (running) {
-                    System.err.println("입장 이벤트 처리 실패: " + e.getMessage());
+                    log.error("입장 이벤트 처리 실패", e);
                 }
             }
         }
