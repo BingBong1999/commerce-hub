@@ -43,11 +43,9 @@ public class WaitingQueueController {
         log.info("{}의 state={}", userId, state);
 
         String token = admissionJwtRegistry.get(userId);
-        log.info("{}의 token={}", userId, token);
 
         boolean admitted = token != null;
         Long waitingRank = admitted ? null : waitingRedisRepository.getWaitingRank(userId);
-        log.info("{}의 token={}", userId, token);
 
         Map<String, Object> response = new HashMap<>();
         response.put("admitted", admitted);
