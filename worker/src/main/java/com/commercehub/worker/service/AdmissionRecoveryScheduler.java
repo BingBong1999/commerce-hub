@@ -19,16 +19,6 @@ public class AdmissionRecoveryScheduler {
     @Scheduled(fixedDelay = 5000)
     public void recover() {
 
-        if ( redisTemplate.opsForValue().get("waiting:state:testuser") != null ) {
-
-            log.info("입장권 장애 복구 전 Redis 상태");
-
-            log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
-            log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
-            log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
-            log.info("jwt 발급시간 : {}", redisTemplate.opsForZSet().score("waiting:issuing", "testuser"));
-        }
-
         String script = """
                 
                 -- 1. 현재 시각 기준 30초 이상 경과한 사용자 조회
@@ -72,6 +62,7 @@ public class AdmissionRecoveryScheduler {
                             -- 7. 재시도 한도 초과 시 자동 복구 중단
                             redis.call('SET', stateKey, 'FAILED')
                             redis.call('DEL', 'waiting:score:' .. userId)
+                            redis.call('DEL', retryKey)
                         end
                     end
                 end
@@ -83,17 +74,6 @@ public class AdmissionRecoveryScheduler {
                 new DefaultRedisScript<>(script, Long.class),
                 List.of()
         );
-
-        if ( redisTemplate.opsForValue().get("waiting:state:testuser") != null ) {
-
-            log.info("--------------------------------------------------");
-            log.info("입장권 장애 복구 후 Redis 상태");
-
-            log.info("jwt Registry : {}", redisTemplate.opsForValue().get("waiting:jwt:testuser"));
-            log.info("사용자 상태 : {}", redisTemplate.opsForValue().get("waiting:state:testuser"));
-            log.info("jwt 만료시간 : {}", redisTemplate.opsForZSet().score("waiting:admitted", "testuser"));
-            log.info("jwt 발급시간 : {}", redisTemplate.opsForZSet().score("waiting:issuing", "testuser"));
-        }
 
     }
 }
