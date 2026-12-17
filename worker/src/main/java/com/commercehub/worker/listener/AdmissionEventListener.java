@@ -75,8 +75,6 @@ public class AdmissionEventListener {
 
             } catch (Exception e) {
 
-                e.printStackTrace();
-
                 if (running) {
                     log.error("입장 이벤트 처리 실패", e);
                 }
