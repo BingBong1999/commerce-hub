@@ -38,6 +38,10 @@ public class WaitingQueueController {
     @GetMapping("/status")
     public Map<String, Object> status(@AuthenticationPrincipal Jwt jwt) {
         String userId = jwt.getSubject();
+
+        String state = waitingRedisRepository.getState(userId);
+        log.info("{}의 state={}", userId, state);
+
         String token = admissionJwtRegistry.get(userId);
         log.info("{}의 token={}", userId, token);
 
@@ -47,16 +51,30 @@ public class WaitingQueueController {
 
         Map<String, Object> response = new HashMap<>();
         response.put("admitted", admitted);
-        response.put("message", admitted ? "입장 가능합니다." : "대기 중입니다.");
+        response.put("message", getStatusMessage(admitted, waitingRank, state));
         response.put("admissionToken", admitted ? token : "");
 
-        if ( waitingRank == null && admitted) {
-            response.put("waitingRank", "곧 입장합니다. 잠시 대기해주세요.");
-        } else if (waitingRank != null) {
+        if ( waitingRank != null ) {
             response.put("waitingRank", "대기번호: " + waitingRank + "번");
         }
 
         return response;
+    }
+
+    private String getStatusMessage(boolean admitted, Long waitingRank, String state) {
+        if (admitted) {
+            return "입장 가능합니다.";
+        }
+        if (waitingRank != null) {
+            return "대기 중입니다.";
+        }
+        if ("WAITING".equals(state) || "ISSUING".equals(state)) {
+            return "곧 입장합니다. 잠시 대기해주세요.";
+        }
+        if ("FAILED".equals(state)) {
+            return "입장 처리에 실패했습니다. 대기열에 다시 등록해주세요.";
+        }
+        return "대기 중이 아닙니다. 대기열에 등록해주세요.";
     }
 
     @PostMapping("/complete")
