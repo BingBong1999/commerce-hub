@@ -97,7 +97,7 @@ public class WaitingRedisRepository {
 
     // 현재 입장 인원 조회
     public int getAdmittedCount() {
-        String value = redisTemplate.opsForValue().get("waiting:admitted:count");
+        String value = String.valueOf(redisTemplate.opsForZSet().zCard("waiting:admitted"));
         return value == null ? 0 : Integer.parseInt(value);
     }
 
@@ -110,5 +110,10 @@ public class WaitingRedisRepository {
     public Long getWaitingRank(String userId) {
         Long rank = redisTemplate.opsForZSet().rank("waiting:queue", userId);
         return rank == null ? null : rank + 1;
+    }
+
+    // 사용자의 현재 상태 조회 (WAITING, ISSUING, ADMITTED, FAILED, 없으면 null)
+    public String getState(String userId) {
+        return redisTemplate.opsForValue().get("waiting:state:" + userId);
     }
 }
