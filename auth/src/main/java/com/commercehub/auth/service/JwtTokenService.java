@@ -1,4 +1,4 @@
-package org.example.auth.service;
+package com.commercehub.auth.service;
 
 import org.springframework.security.oauth2.jose.jws.SignatureAlgorithm;
 import org.springframework.security.oauth2.jwt.*;

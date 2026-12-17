@@ -1,4 +1,4 @@
-package org.example.auth.entity;
+package com.commercehub.auth.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

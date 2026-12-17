@@ -1,8 +1,8 @@
-package org.example.auth.controller;
+package com.commercehub.auth.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.auth.dto.LoginRequest;
-import org.example.auth.service.JwtTokenService;
+import com.commercehub.auth.dto.LoginRequest;
+import com.commercehub.auth.service.JwtTokenService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

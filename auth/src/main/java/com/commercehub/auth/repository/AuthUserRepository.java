@@ -1,6 +1,6 @@
-package org.example.auth.repository;
+package com.commercehub.auth.repository;
 
-import org.example.auth.entity.AuthUser;
+import com.commercehub.auth.entity.AuthUser;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface AuthUserRepository extends JpaRepository<AuthUser, String> {

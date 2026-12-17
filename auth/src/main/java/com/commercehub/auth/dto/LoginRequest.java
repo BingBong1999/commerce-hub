@@ -1,4 +1,4 @@
-package org.example.auth.dto;
+package com.commercehub.auth.dto;
 
 public record LoginRequest(String userId, String password) {
 }

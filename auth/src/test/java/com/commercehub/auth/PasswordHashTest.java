@@ -1,4 +1,4 @@
-package org.example.auth;
+package com.commercehub.auth;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

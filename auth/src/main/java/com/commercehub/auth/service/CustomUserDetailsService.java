@@ -1,8 +1,8 @@
-package org.example.auth.service;
+package com.commercehub.auth.service;
 
 import lombok.RequiredArgsConstructor;
-import org.example.auth.entity.AuthUser;
-import org.example.auth.repository.AuthUserRepository;
+import com.commercehub.auth.entity.AuthUser;
+import com.commercehub.auth.repository.AuthUserRepository;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
 
