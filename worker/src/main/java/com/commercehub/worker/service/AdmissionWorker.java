@@ -14,7 +14,6 @@ public class AdmissionWorker {
 
     private final AdmissionRedisRepository admissionRedisRepository;
     private final AdmissionJwtService admissionJwtService;
-    private final AtomicInteger failureCount = new AtomicInteger(0);
 
     // 빈자리가 있는 동안 대기자를 순서대로 입장 처리
     public void processAvailable() {
@@ -23,10 +22,6 @@ public class AdmissionWorker {
 
             // Redis가 입장 인원을 확인하고 userId 반환
             String userId = admissionRedisRepository.admit();
-
-            if (failureCount.getAndIncrement() == 0) {
-                throw new RuntimeException("Worker 장애 테스트");
-            }
 
             // 2. 빈자리가 없거나 대기자가 없으면 종료
             if (userId == null) {
